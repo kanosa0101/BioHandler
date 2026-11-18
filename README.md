@@ -1,5 +1,7 @@
 # BioHandler
 
+完整中文指南：[从安装到持续研究](docs/GETTING_STARTED.zh-CN.md)。首次使用依次执行 `npm ci`、`npm run setup`、`npm run pi`，保存项目信任和模型配置后，用 `npm start` 打开网页界面。
+
 BioHandler packages the BioProblem research system as a standalone, local application built on Pi. Start with a research question, its experimental background and your available materials. The system prepares relevant sources and analysis capabilities, then keeps working with you as the question develops.
 
 The repository name is BioHandler. The research workflow and internal components retain the BioProblem name.
@@ -15,7 +17,7 @@ The repository name is BioHandler. The research workflow and internal components
 
 ## Install
 
-Requirements: Node.js 22.19 or later, Python 3.11 or later, and a model provider configured in Pi. Install Docker when you want to build or execute containerized paper methods. Individual methods may require additional data, software or hardware.
+Requirements: Node.js 22.19 or later, Python 3.11 or later, Git, and a tool-calling model provider configured in Pi. Windows users need Git Bash from Git for Windows for shell tools. Install and start Docker with Linux containers to build or execute containerized paper methods. Individual methods may require additional data, software or hardware.
 
 From PowerShell:
 
@@ -23,13 +25,10 @@ From PowerShell:
 git clone https://github.com/kanosa0101/BioHandler.git
 cd BioHandler
 npm ci
-python -m venv .bioproblem/paper-prep-env
-& ./.bioproblem/paper-prep-env/Scripts/python.exe -m pip install -r requirements.txt -r requirements-paper-prep.txt
-$env:BIOPROBLEM_PYTHON = (Resolve-Path ./.bioproblem/paper-prep-env/Scripts/python.exe).Path
-npm run check
+npm run setup
 ```
 
-Keep `BIOPROBLEM_PYTHON` set in the shell used to launch the application. On Linux or macOS the virtual-environment interpreter is `.bioproblem/paper-prep-env/bin/python`.
+The setup command creates a project-local Python environment and installs the pinned preparation dependencies. Both launch commands select this interpreter automatically, including after opening a new terminal. To choose the Python used to create the environment, run `npm run setup -- /path/to/python`. An explicit `BIOPROBLEM_PYTHON` interpreter path overrides the launcher default.
 
 ## Configure your model and start
 
@@ -37,7 +36,7 @@ Keep `BIOPROBLEM_PYTHON` set in the shell used to launch the application. On Lin
 npm run pi
 ```
 
-At first launch, review and trust this project when Pi asks, so its BioProblem extension and skills can load. Use Pi's provider login and model selection to configure your own account. For an OpenAI-compatible custom provider, use Pi's user-level model configuration. Provider credentials belong in the host environment or Pi's local credential store, not this repository. No provider or model is forced by the project configuration.
+At first launch, review and trust this project when Pi asks. Use `/trust` to save that decision for this directory, so subsequent CLI and Web sessions load the BioProblem extension and skills. Use `/login` for a supported account and `/model` to select a model. Press `Ctrl+S` in the model picker to save the default for new sessions. For an OpenAI-compatible custom provider, configure Pi's user-level `models.json` as shown in the [Chinese guide](docs/GETTING_STARTED.zh-CN.md). Credentials belong in the host environment or Pi's local credential store. No provider or model is forced by the project configuration.
 
 Exit the CLI after setup, then start the web interface:
 
@@ -46,6 +45,8 @@ npm start
 ```
 
 Open **http://127.0.0.1:8787**. Alternatively, continue using the CLI through `npm run pi`. Launch either command from this repository so Pi loads its BioProblem extension, skills and agent roles.
+
+Resume the latest CLI conversation with `npm run pi -- --continue`, or select one with `npm run pi -- --resume`. In the Web interface, reopen the existing conversation and use the normal execution mode rather than planning-only mode.
 
 ## Start a research problem
 

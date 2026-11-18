@@ -28,11 +28,10 @@ The researcher normally requests an analysis in conversation. `npm run build-pap
 
 The project loads `.pi/settings.json`, the BioProblem extension, three workflow skills and the paper-agent roles. The model is selected through Pi. Follow your provider's requirements for authentication and custom endpoints; no key is shipped here.
 
-Set `BIOPROBLEM_PYTHON` to the installed preparation interpreter before starting the application. On Windows:
+Run `npm run setup` once. The launcher automatically selects the project-local preparation interpreter on each start. You can override it with `BIOPROBLEM_PYTHON` if needed. On Windows:
 
 ```powershell
-$env:BIOPROBLEM_PYTHON = (Resolve-Path ./.bioproblem/paper-prep-env/Scripts/python.exe).Path
 npm start
 ```
 
-The web interface listens locally on port 8787. This repository does not configure public hosting, authentication for remote users or multi-tenant isolation.
+The web interface listens locally on port 8787. `BIOHANDLER_PORT` can select a different local port. Save project trust with `/trust` and the default model with `Ctrl+S` in `/model` before switching between CLI and Web. See the [complete Chinese guide](GETTING_STARTED.zh-CN.md) for credentials, attachments, continuation and troubleshooting.

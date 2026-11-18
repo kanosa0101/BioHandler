@@ -1,8 +1,5 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export interface PaperMethodPredictionGateway {
@@ -13,9 +10,8 @@ export interface PaperMethodPredictionGateway {
 }
 
 export async function createPaperMethodPredictionGateway(): Promise<PaperMethodPredictionGateway> {
-  const bundledPython = join(homedir(), "anaconda3", "python.exe");
   const python = process.env.BIOPROBLEM_GATEWAY_PYTHON
-    ?? (process.platform === "win32" && existsSync(bundledPython) ? bundledPython : "python");
+    ?? process.env.BIOPROBLEM_PYTHON ?? (process.platform === "win32" ? "python" : "python3");
   const child = spawn(python, [fileURLToPath(new URL("./prediction_gateway.py", import.meta.url))], {
     windowsHide: true,
     stdio: ["pipe", "pipe", "pipe"],
@@ -39,7 +35,7 @@ export async function createPaperMethodPredictionGateway(): Promise<PaperMethodP
   try {
     port = await new Promise<number>((resolve, reject) => {
       let stdout = "";
-      const fail = () => reject(new Error("Could not start the host prediction gateway; check Python grpc/protobuf and private credential configuration."));
+      const fail = () => reject(new Error("Could not start the host prediction gateway. Set BIOPROBLEM_GATEWAY_PYTHON to an environment with the method's AlphaGenome SDK and grpc/protobuf dependencies, and configure its host-side credential."));
       const timer = setTimeout(fail, 15_000);
       const cleanup = () => clearTimeout(timer);
       child.once("error", () => { cleanup(); fail(); });

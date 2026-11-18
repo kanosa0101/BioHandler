@@ -7,8 +7,9 @@
     "node": ">=22.19.0"
   },
   "scripts": {
-    "start": "pi-web-ui --cwd . --host 127.0.0.1 --port 8787",
-    "pi": "pi",
+    "start": "node scripts/launch.mjs web",
+    "pi": "node scripts/launch.mjs pi",
+    "setup": "node scripts/setup.mjs",
     "build-paper-agent": "node scripts/build_paper_agent.mjs",
     "test:workflow": "npm run test:offline",
     "test:offline": "node --experimental-strip-types --test tests/*.test.mjs",
